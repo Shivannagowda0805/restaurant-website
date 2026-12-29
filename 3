@@ -1,0 +1,96 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load datasets
+iris = sns.load_dataset("iris")
+tips = sns.load_dataset("tips")
+
+
+# ============================================================
+# 7A - Joint Plot with Regression
+# ============================================================
+
+sns.jointplot(
+    x="sepal_length",
+    y="sepal_width",
+    data=iris,
+    kind="reg"
+)
+
+plt.show()
+
+
+# ============================================================
+# 7B - Hexagon Distribution Plot
+# ============================================================
+
+sns.jointplot(
+    x="sepal_length",
+    y="sepal_width",
+    data=iris,
+    kind="hex",
+    color="b"
+)
+
+plt.title("Hexagon Distribution: Sepal Length vs. Sepal Width")
+plt.show()
+
+
+# ============================================================
+# 7C - KDE Plot
+# ============================================================
+
+sns.kdeplot(
+    iris["petal_length"],
+    fill=True
+)
+
+plt.title("KDE Plot of Petal Length")
+plt.xlabel("Petal Length (cm)")
+plt.ylabel("Density")
+plt.show()
+
+
+# ============================================================
+# 7D - Heatmap of Correlations
+# ============================================================
+
+correlation_matrix = iris.corr(numeric_only=True)
+
+sns.heatmap(
+    correlation_matrix,
+    annot=True,
+    cmap="coolwarm"
+)
+
+plt.title("Heatmap of Feature Correlations in the Iris Dataset")
+plt.show()
+
+
+# ============================================================
+# 7E - Pair Plot
+# ============================================================
+
+sns.pairplot(
+    iris,
+    hue="species"
+)
+
+plt.show()
+
+
+# ============================================================
+# 7F - Box Plot
+# ============================================================
+
+sns.boxplot(
+    x="day",
+    y="total_bill",
+    data=tips
+)
+
+plt.title("Box Plot: Distribution of Total Bill Amount by Day")
+plt.xlabel("Day of the Week")
+plt.ylabel("Total Bill Amount ($)")
+
+plt.show()
